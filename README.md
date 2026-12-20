@@ -1,62 +1,50 @@
-# Astro Starter Kit: Blog
+# Internship Blog
 
-```sh
-npm create astro@latest -- --template blog
-```
+A weekly blog documenting my internship at [EHPA](https://ehpa.org/) (Feb–May 2026), written for my International Digital Experience Design programme. Each post covers what I worked on, the skills I used, what I learned and what I planned next. Confidential information is left out in agreement with my supervisor.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+**Live site:** https://katarina-bajnokova.github.io/internship-blog/
 
-Features:
+## Features
 
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and OpenGraph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
+- 14 weekly posts written in Markdown, published as static pages
+- **Typed content collection:** each post's frontmatter (period, skills used, deadlines met, reflections, next steps) is validated with a Zod schema, so a malformed post fails the build instead of rendering broken
+- Posts sorted by week number, with an RSS feed and sitemap
+- Custom Sass design tokens and typography; images and screen-recording videos of the website redesign work
+- Built and deployed to GitHub Pages by GitHub Actions on every push to `main`
 
-## 🚀 Project Structure
+## Tech stack
 
-Inside of your Astro project, you'll see the following folders and files:
+| Area | Tools |
+| --- | --- |
+| Framework | Astro 5 (static site), MDX |
+| Content | Astro Content Collections, Zod schema |
+| Styling | Sass (SCSS), design tokens |
+| Language | TypeScript, Markdown |
+| CI/CD | GitHub Actions → GitHub Pages |
+
+## Project structure
 
 ```text
-├── public/
-├── src/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
+src/
+├── content/blog/        # One Markdown file per week
+├── content.config.ts    # Frontmatter schema for posts
+├── layouts/             # Blog post layout
+├── pages/               # Home page, post routes, RSS feed
+└── styles/              # Global styles and tokens
+public/                  # Images, videos, fonts
+.github/workflows/       # Build and deploy to GitHub Pages
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Run it locally
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Requires Node.js 20 or newer.
 
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
+```bash
+npm install
+npm run dev       # http://localhost:4321/internship-blog/
+npm run build     # static build in dist/
+```
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Adding a post
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
-
-## Credit
-
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+Create `src/content/blog/YYYY-MM-DD-week-NN.md` with the frontmatter fields defined in `src/content.config.ts` (title, pubDate, periodStart, periodEnd, skillsUsed and the reflection fields). The build checks every field.
